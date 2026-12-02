@@ -16,7 +16,7 @@ The tool focuses on cybersecurity assessments but can also support assessments o
 
 ## Demo and Sample Reports
 
-[Watch the demo](assets/imeca-tool.mp4)
+https://github.com/user-attachments/assets/e3206b04-394a-481a-a513-9b9c52899eb5
 
 The sample reports use a corporate security assessment scenario with intrusion modes, effects, and countermeasures:
 
