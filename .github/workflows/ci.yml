@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - "main"
+      - "master"
+  pull_request:
+    branches:
+      - "main"
+      - "master"
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    name: Vet, Test, and Cross-Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: "go.mod"
+
+      - name: Go Vet
+        run: go vet ./...
+
+      - name: Go Test
+        run: go test -race ./...
+
+      - name: Cross-Compile Check
+        run: |
+          set -euo pipefail
+          for target in \
+            "linux/amd64" \
+            "linux/arm64" \
+            "darwin/amd64" \
+            "darwin/arm64" \
+            "windows/amd64" \
+            "windows/arm64"
+          do
+            GOOS=${target%/*}
+            GOARCH=${target#*/}
+            echo "Checking build for ${GOOS}/${GOARCH}..."
+            CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" go build -o /tmp/imeca-tool-check ./cmd/imeca-tool
+          done
+          rm -f /tmp/imeca-tool-check

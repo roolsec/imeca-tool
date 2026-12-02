@@ -1,0 +1,144 @@
+# ==============================================================================
+# ACTIONS
+# ==============================================================================
+add=Add
+edit=Edit
+delete=Delete
+clear_all=Clear ALL
+create=Create
+back=Back
+exit=Exit
+reset=Reset
+select=Select
+editing=Editing
+export=Export
+
+reenter=Re-enter
+
+
+# ==============================================================================
+# ENTITIES & NOUNS
+# ==============================================================================
+main_menu=Project
+active_project=Active Project
+projects=Projects
+select_project=Select Project
+new_project=Create New Project
+project=Project
+project_name=Project Name
+expert=Expert
+experts=Experts
+attacker=Attacker
+attackers=Attackers
+target=Target
+targets=Targets
+intrusion_mode=Intrusion Mode
+intrusion_modes=Intrusion Modes
+intrusion_modes_and_effects=Intrusion Modes & Effects
+effect=Effect
+effects=Effects
+countermeasure=Countermeasure
+countermeasures=Countermeasures
+countermeasure_catalog=Countermeasures
+intrusion_effect_mappings=Intrusion-Effect Mappings
+intrusion_mode_mappings=Intrusion Mode Mappings
+effect_mappings=Effect Mappings
+max_scale=Maximum Scoring Scale
+matrix_size=Criticality Matrix Size
+additional_parameters=Additional Parameters
+results_reports=Results
+pre_scores=Pre-Mitigation Aggregated Scores
+occurrence_probability=Occurrence Probability Assessment
+consequence_severity=Consequence Severity Assessment
+post_scores=Post-Mitigation Aggregated Scores
+criticality_matrix=Criticality Matrix
+methodology_table=Consolidated IMECA Methodology Table
+consolidated_project_report=Consolidated Report
+sheet_opa_pre=OPA (Pre)
+sheet_csa_pre=CSA (Pre)
+sheet_opa_post=OPA (Post)
+sheet_csa_post=CSA (Post)
+sheet_mc_pre=MC (Pre)
+sheet_mc_post=MC (Post)
+link=Link
+mapping=Mapping
+
+
+# ==============================================================================
+# CONTEXT & PROMPTS
+# ==============================================================================
+currently=Currently
+created=Created
+name=Name
+weight=Weight
+probability=Probability
+severity=Severity
+of_occurrence=of Occurrence
+of_consequences=of Consequences
+score=Score
+scores=Scores
+average=W.Avg
+grid=Grid
+criticality_reduction=Criticality Reduction
+with=with
+without=without
+
+zero_criticality_note=criticality is absent or approaches zero
+enter_name=Enter name
+enter_project_name=Enter a project name,
+enter_new_project_name=Enter a new project name,
+enter_new_expert_name=Enter a new expert name,
+enter_new_target_name=Enter a new target name,
+enter_new_attacker_name=Enter a new attacker name,
+enter_new_intrusion_mode_name=Enter a new intrusion mode name,
+enter_new_effect_name=Enter a new effect name,
+enter_new_countermeasure_name=Enter a new countermeasure name,
+enter_new_weight=Enter a new weight,
+enter_weight=Enter weight
+enter_score=Enter score
+enter_probability=Enter probability
+enter_severity=Enter severity
+enter_matrix_size=Enter grid dimension
+press_enter=Press Enter to continue
+press_enter_to_cancel=or press Enter to cancel
+type_plus_for_default=type '+' to use
+type_plus_to_use=type '+' to use
+default=default
+by=by
+for=for
+per=per
+current=Current
+input=Input
+invalid_selection=Invalid selection. Please enter a valid number.
+operation_cancelled=Operation cancelled.
+confirm_type=To confirm deletion, type
+
+# ==============================================================================
+# MESSAGES & CONFIRMATIONS
+# ==============================================================================
+confirm_delete=Are you sure you want to delete
+confirm_delete_project=PERMANENT ACTION: Deleting this project will erase all stored threats, actors, experts, countermeasures, and results.
+added_success=added successfully.
+report_generated=Report generated successfully.
+report_file=Report file
+export_failed=Export failed
+updated_success=updated successfully.
+deleted_success=deleted successfully.
+reset_success=reset successfully.
+cleared_success=cleared successfully.
+already_exists=already exists.
+
+# ==============================================================================
+# NOTICES & WARNINGS
+# ==============================================================================
+notice=Notice
+attackers_required=Attackers must be added first.
+targets_required=Targets must be added first.
+intrusion_modes_required=Intrusion modes must be added first.
+effects_required=Effects must be added first.
+countermeasures_required=Countermeasures must be added first.
+mappings_required=Intrusion mode & effect mappings must be added first.
+intrusion_and_effects_required=Intrusion modes and effects must be added first.
+linked_mappings_deleted_warning=WARNING: All linked mappings will also be deleted.
+scale_change_warning=WARNING: Existing expert scores will be proportionally rescaled to the new scale.
+no_data=No data.

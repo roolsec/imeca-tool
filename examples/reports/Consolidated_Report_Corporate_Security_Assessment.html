@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project: Corporate Security Assessment - Consolidated Report</title>
+<style>
+body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 11pt; color: #111; margin: 30px auto; max-width: 1000px; background-color: #fff; line-height: 1.5; }
+.header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #263238; padding-bottom: 10px; }
+h2.project-header { font-size: 13pt; font-weight: bold; margin: 0; color: #37474f; text-transform: uppercase; letter-spacing: 0.5px; }
+span.app-name { font-size: 10pt; font-weight: bold; color: #78909c; text-transform: uppercase; letter-spacing: 1px; }
+h1.report-title { font-size: 15pt; font-weight: bold; margin: 0 0 20px 0; color: #1a237e; border-bottom: 1px solid #e0e0e0; padding-bottom: 8px; }
+h3.table-title { font-size: 12pt; font-weight: bold; margin: 16px 0 8px 0; color: #263238; }
+.matrix-legend, .experts-list { font-size: 11pt; margin-bottom: 16px; background: #f5f7f8; padding: 12px 18px; border-radius: 6px; border: 1px solid #cfd8dc; line-height: 1.6; }
+.matrix-legend-title, .experts-list-title { font-weight: bold; margin-bottom: 8px; color: #37474f; font-size: 11pt; }
+.matrix-legend-item, .experts-list-item { margin: 4px 0; color: #212121; font-weight: 500; }
+table.criticality-matrix, table.assessment-table { border-collapse: collapse; margin-bottom: 28px; font-size: 10.5pt; text-align: center; border: 1px solid #777; }
+table.criticality-matrix { table-layout: fixed; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+table.assessment-table { width: auto; max-width: 100%; table-layout: auto; }
+table.criticality-matrix th, table.assessment-table th { background-color: #e0e0e0; font-weight: bold; color: #000000; border: 1px solid #777; padding: 4px 2px; font-size: 10pt; vertical-align: middle; height: 22px; word-wrap: break-word; white-space: normal; line-height: 1.2; }
+table.criticality-matrix th.col-axis-y { font-size: 9.5pt; line-height: 1.2; padding: 4px; background-color: #e0e0e0; color: #000000; text-align: center; vertical-align: middle; word-wrap: break-word; white-space: normal; }
+table.criticality-matrix td, table.assessment-table td { border: 1px solid #777; padding: 4px 2px; text-align: center; vertical-align: middle; font-size: 10pt; height: 22px; word-wrap: break-word; white-space: normal; line-height: 1.15; }
+table.criticality-matrix td { font-weight: bold; color: #ffffff; }
+table.assessment-table td { color: #000000; padding: 6px 10px; }
+table.assessment-table th.item-header { text-align: center; vertical-align: middle; min-width: 260px; }
+table.assessment-table td.item-name { text-align: left; min-width: 260px; }
+.zero-criticality-note { font-size: 10.5pt; font-weight: normal; color: #212121; background: #fff8e1; border-left: 4px solid #ff8f00; margin: -16px 0 28px 0; padding: 8px 12px; border-radius: 4px; box-sizing: border-box; }
+h2.section-title { font-size: 13.5pt; font-weight: bold; margin: 36px 0 14px 0; color: #0d47a1; border-bottom: 1px solid #e0e0e0; padding-bottom: 6px; }
+.section-notice { font-size: 10.5pt; font-style: italic; color: #546e7a; margin-bottom: 24px; }
+@media print { body { margin: 0; max-width: 100%; } @page { size: landscape; margin: 15mm; } h2.section-title { page-break-before: always; } h2.section-title:first-of-type { page-break-before: avoid; } }
+</style>
+</head>
+<body>
+<div class="header-bar">
+  <h2 class="project-header">Project: Corporate Security Assessment</h2>
+  <span class="app-name">IMECA Tool</span>
+</div>
+<h1 class="report-title">Consolidated Report</h1>
+<div class="experts-list">
+<div class="experts-list-title">Experts:</div>
+<div class="experts-list-item">1. Expert 1 (Weight: 1.0)</div>
+<div class="experts-list-item">2. Expert 2 (Weight: 0.6)</div>
+</div>
+<h2 class="section-title">Occurrence Probability Assessment without Countermeasures</h2>
+<h3 class="table-title">Occurrence Probability Assessment without Countermeasures</h3>
+<table class="assessment-table">
+<thead>
+<tr>
+<th rowspan="2" class="item-header">Intrusion Mode</th>
+<th colspan="3">Score</th>
+</tr>
+<tr>
+<th>1</th>
+<th>2</th>
+<th>W.Avg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="item-name">Credential Stuffing</td>
+<td>25.00</td>
+<td>20.00</td>
+<td>23.12</td>
+</tr>
+<tr>
+<td class="item-name">Web App Exploit</td>
+<td>25.00</td>
+<td>15.00</td>
+<td>21.25</td>
+</tr>
+</tbody>
+</table>
+<h2 class="section-title">Consequence Severity Assessment without Countermeasures</h2>
+<h3 class="table-title">Consequence Severity Assessment without Countermeasures</h3>
+<table class="assessment-table">
+<thead>
+<tr>
+<th rowspan="2" class="item-header">Effect</th>
+<th colspan="3">Score</th>
+</tr>
+<tr>
+<th>1</th>
+<th>2</th>
+<th>W.Avg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="item-name">Account Takeover</td>
+<td>65.00</td>
+<td>55.00</td>
+<td>61.25</td>
+</tr>
+<tr>
+<td class="item-name">Data Breach</td>
+<td>85.00</td>
+<td>75.00</td>
+<td>81.25</td>
+</tr>
+</tbody>
+</table>
+<h2 class="section-title">Occurrence Probability Assessment with Countermeasures</h2>
+<h3 class="table-title">Occurrence Probability Assessment with Countermeasures</h3>
+<table class="assessment-table">
+<thead>
+<tr>
+<th rowspan="2" class="item-header">Intrusion Mode</th>
+<th rowspan="2" class="item-header">Countermeasure</th>
+<th colspan="3">Score</th>
+</tr>
+<tr>
+<th>1</th>
+<th>2</th>
+<th>W.Avg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="item-name">Credential Stuffing</td>
+<td class="item-name">Multi-Factor Auth</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td class="item-name">Web App Exploit</td>
+<td class="item-name">Patch Management</td>
+<td>5.00</td>
+<td>3.00</td>
+<td>4.25</td>
+</tr>
+</tbody>
+</table>
+<h2 class="section-title">Consequence Severity Assessment with Countermeasures</h2>
+<h3 class="table-title">Consequence Severity Assessment with Countermeasures</h3>
+<table class="assessment-table">
+<thead>
+<tr>
+<th rowspan="2" class="item-header">Effect</th>
+<th rowspan="2" class="item-header">Countermeasure</th>
+<th colspan="3">Score</th>
+</tr>
+<tr>
+<th>1</th>
+<th>2</th>
+<th>W.Avg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="item-name">Account Takeover</td>
+<td class="item-name">Least Privilege</td>
+<td>25.00</td>
+<td>20.00</td>
+<td>23.12</td>
+</tr>
+<tr>
+<td class="item-name">Data Breach</td>
+<td class="item-name">Network Segmentation</td>
+<td>35.00</td>
+<td>25.00</td>
+<td>31.25</td>
+</tr>
+</tbody>
+</table>
+<h2 class="section-title">Criticality Matrix without Countermeasures</h2>
+<div class="matrix-legend">
+<div class="matrix-legend-title">Intrusion Mode -&gt; Effect (Probability, Severity):</div>
+<div class="matrix-legend-item">1. Credential Stuffing -&gt; Account Takeover (23.12, 61.25)</div>
+<div class="matrix-legend-item">2. Web App Exploit -&gt; Account Takeover (21.25, 61.25)</div>
+<div class="matrix-legend-item">3. Web App Exploit -&gt; Data Breach (21.25, 81.25)</div>
+</div>
+<h3 class="table-title">Criticality Matrix without Countermeasures</h3>
+<table class="criticality-matrix" style="width: 580px;">
+<colgroup>
+  <col style="width: 120px;">
+  <col style="width: 92px;">
+  <col style="width: 92px;">
+  <col style="width: 92px;">
+  <col style="width: 92px;">
+  <col style="width: 92px;">
+</colgroup>
+<tbody>
+<tr>
+<th class="col-axis-y" rowspan="2" style="background-color: #e0e0e0;">Probability of Occurrence</th>
+<th colspan="5" style="background-color: #e0e0e0;">Severity of Consequences</th>
+</tr>
+<tr>
+<th style="background-color: #ececec;">1</th>
+<th style="background-color: #ececec;">2</th>
+<th style="background-color: #ececec;">3</th>
+<th style="background-color: #ececec;">4</th>
+<th style="background-color: #ececec;">5</th>
+</tr>
+<tr>
+<th class="col-axis-y" style="background-color: #ececec;">5</th>
+<td style="background-color: #fdd835;">-</td>
+<td style="background-color: #f7b035;">-</td>
+<td style="background-color: #f18835;">-</td>
+<td style="background-color: #eb6035;">-</td>
+<td style="background-color: #e53935;">-</td>
+</tr>
+<tr>
+<th class="col-axis-y" style="background-color: #ececec;">4</th>
+<td style="background-color: #ceca39;">-</td>
+<td style="background-color: #fdd835;">-</td>
+<td style="background-color: #f7b035;">-</td>
+<td style="background-color: #f18835;">-</td>
+<td style="background-color: #eb6035;">-</td>
+</tr>
+<tr>
+<th class="col-axis-y" style="background-color: #ececec;">3</th>
+<td style="background-color: #a0bc3e;">-</td>
+<td style="background-color: #ceca39;">-</td>
+<td style="background-color: #fdd835;">-</td>
+<td style="background-color: #f7b035;">-</td>
+<td style="background-color: #f18835;">-</td>
+</tr>
+<tr>
+<th class="col-axis-y" style="background-color: #ececec;">2</th>
+<td style="background-color: #71ae42;">-</td>
+<td style="background-color: #a0bc3e;">-</td>
+<td style="background-color: #ceca39;">-</td>
+<td style="background-color: #fdd835;">1, 2</td>
+<td style="background-color: #f7b035;">3</td>
+</tr>
+<tr>
+<th class="col-axis-y" style="background-color: #ececec;">1</th>
+<td style="background-color: #43a047;">-</td>
+<td style="background-color: #71ae42;">-</td>
+<td style="background-color: #a0bc3e;">-</td>
+<td style="background-color: #ceca39;">-</td>
+<td style="background-color: #fdd835;">-</td>
+</tr>
+</tbody>
+</table>
+<h2 class="section-title">Criticality Matrix with Countermeasures</h2>
+<div class="matrix-legend">
+<div class="matrix-legend-title">Intrusion Mode [+ Countermeasure] -&gt; Effect [+ Countermeasure] (Probability, Severity):</div>
+<div class="matrix-legend-item">1a. Credential Stuffing + Multi-Factor Auth -&gt; Account Takeover (0.00, 61.25)</div>
+<div class="matrix-legend-item">1b. Credential Stuffing -&gt; Account Takeover + Least Privilege (23.12, 23.12)</div>
+<div class="matrix-legend-item">2a. Web App Exploit + Patch Management -&gt; Account Takeover (4.25, 61.25)</div>
+<div class="matrix-legend-item">2b. Web App Exploit -&gt; Account Takeover + Least Privilege (21.25, 23.12)</div>
+<div class="matrix-legend-item">3a. Web App Exploit + Patch Management -&gt; Data Breach (4.25, 81.25)</div>
+<div class="matrix-legend-item">3b. Web App Exploit -&gt; Data Breach + Network Segmentation (21.25, 31.25)</div>
+</div>
+<h3 class="table-title">Criticality Matrix with Countermeasures</h3>
+<table class="criticality-matrix" style="width: 580px;">
+<colgroup>
+  <col style="width: 120px;">
+  <col style="width: 92px;">
+  <col style="width: 92px;">
+  <col style="width: 92px;">
+  <col style="width: 92px;">
+  <col style="width: 92px;">
+</colgroup>
+<tbody>
+<tr>
+<th class="col-axis-y" rowspan="2" style="background-color: #e0e0e0;">Probability of Occurrence</th>
+<th colspan="5" style="background-color: #e0e0e0;">Severity of Consequences</th>
+</tr>
+<tr>
+<th style="background-color: #ececec;">1</th>
+<th style="background-color: #ececec;">2</th>
+<th style="background-color: #ececec;">3</th>
+<th style="background-color: #ececec;">4</th>
+<th style="background-color: #ececec;">5</th>
+</tr>
+<tr>
+<th class="col-axis-y" style="background-color: #ececec;">5</th>
+<td style="background-color: #fdd835;">-</td>
+<td style="background-color: #f7b035;">-</td>
+<td style="background-color: #f18835;">-</td>
+<td style="background-color: #eb6035;">-</td>
+<td style="background-color: #e53935;">-</td>
+</tr>
+<tr>
+<th class="col-axis-y" style="background-color: #ececec;">4</th>
+<td style="background-color: #ceca39;">-</td>
+<td style="background-color: #fdd835;">-</td>
+<td style="background-color: #f7b035;">-</td>
+<td style="background-color: #f18835;">-</td>
+<td style="background-color: #eb6035;">-</td>
+</tr>
+<tr>
+<th class="col-axis-y" style="background-color: #ececec;">3</th>
+<td style="background-color: #a0bc3e;">-</td>
+<td style="background-color: #ceca39;">-</td>
+<td style="background-color: #fdd835;">-</td>
+<td style="background-color: #f7b035;">-</td>
+<td style="background-color: #f18835;">-</td>
+</tr>
+<tr>
+<th class="col-axis-y" style="background-color: #ececec;">2</th>
+<td style="background-color: #71ae42;">-</td>
+<td style="background-color: #a0bc3e;">1b, 2b, 3b</td>
+<td style="background-color: #ceca39;">-</td>
+<td style="background-color: #fdd835;">-</td>
+<td style="background-color: #f7b035;">-</td>
+</tr>
+<tr>
+<th class="col-axis-y" style="background-color: #ececec;">1</th>
+<td style="background-color: #43a047;">-</td>
+<td style="background-color: #71ae42;">-</td>
+<td style="background-color: #a0bc3e;">-</td>
+<td style="background-color: #ceca39;">2a</td>
+<td style="background-color: #fdd835;">3a</td>
+</tr>
+</tbody>
+</table>
+<div class="zero-criticality-note" style="max-width: 580px;">* 1a: criticality is absent or approaches zero.</div>
+</body>
+</html>

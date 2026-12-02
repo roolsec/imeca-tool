@@ -1,0 +1,19 @@
+IMECA Tool
+Copyright 2026 roolsec
+
+========================================================================
+Third-Party Fonts
+========================================================================
+
+This product embeds the Liberation Sans font family for PDF report generation:
+- LiberationSans-Regular.ttf
+- LiberationSans-Bold.ttf
+
+Path: pkg/export/fonts/
+License: SIL Open Font License, Version 1.1 (OFL-1.1)
+Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.
+Upstream: https://github.com/liberationfonts/liberation-fonts
+
+To replace the embedded PDF fonts with custom TrueType fonts, place the desired
+TTF files into `pkg/export/fonts/` (preserving filenames or updating `pkg/export/pdf_font.go`)
+and rebuild the binary.

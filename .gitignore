@@ -1,0 +1,10 @@
+.*/
+!.github/
+
+*.md
+!README.md
+!SECURITY.md
+
+data/
+results/
+/lang/

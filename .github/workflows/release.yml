@@ -1,0 +1,89 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: "go.mod"
+
+      - name: Build and Archive
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          mkdir -p release_assets
+
+          TARGETS="linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64 windows/arm64"
+
+          for target in $TARGETS; do
+            GOOS=${target%/*}
+            GOARCH=${target#*/}
+            echo "Building for $GOOS/$GOARCH..."
+
+            stage_dir="build_${GOOS}_${GOARCH}"
+            mkdir -p "$stage_dir"
+            cp LICENSE NOTICE README.md "$stage_dir/"
+
+            FRIENDLY_OS=$GOOS
+            FRIENDLY_ARCH=$GOARCH
+
+            if [ "$GOOS" = "darwin" ]; then
+              FRIENDLY_OS="macos"
+              if [ "$GOARCH" = "amd64" ]; then
+                FRIENDLY_ARCH="intel"
+              elif [ "$GOARCH" = "arm64" ]; then
+                FRIENDLY_ARCH="apple-silicon"
+              fi
+            elif [ "$GOOS" = "windows" ]; then
+              if [ "$GOARCH" = "amd64" ]; then
+                FRIENDLY_ARCH="x64"
+              fi
+            fi
+
+            if [ "$GOOS" = "windows" ]; then
+              bin_name="imeca-tool.exe"
+              archive_name="imeca-tool-${FRIENDLY_OS}-${FRIENDLY_ARCH}.zip"
+            else
+              bin_name="imeca-tool"
+              archive_name="imeca-tool-${FRIENDLY_OS}-${FRIENDLY_ARCH}.tar.gz"
+            fi
+
+            CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" go build \
+              -trimpath \
+              -ldflags="-s -w -X main.version=${VERSION}" \
+              -o "${stage_dir}/${bin_name}" \
+              ./cmd/imeca-tool
+
+            if [ "$GOOS" = "windows" ]; then
+              (cd "$stage_dir" && zip -q "../release_assets/${archive_name}" "$bin_name" LICENSE NOTICE README.md)
+            else
+              tar -C "$stage_dir" -czf "release_assets/${archive_name}" "$bin_name" LICENSE NOTICE README.md
+            fi
+          done
+
+          (cd release_assets && sha256sum * > checksums.txt)
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        with:
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: release_assets/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
